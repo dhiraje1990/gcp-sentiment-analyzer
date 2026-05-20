@@ -1,0 +1,21 @@
+# .gitignore
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+
+# Node/React (For Phase 3)
+node_modules/
+build/
+.env.local
+
+# Google Cloud Service Account Key (CRITICAL SECURITY)
+gcp-key.json
+*.json
+
+# Mac/Windows OS files
+.DS_Store
+Thumbs.db
