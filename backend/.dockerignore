@@ -1,0 +1,9 @@
+# backend/.dockerignore
+.venv/
+venv/
+env/
+__pycache__/
+*.pyc
+
+# EXCLUDE the GCP key so it doesn't get hardcoded into the image!
+gcp-key.json

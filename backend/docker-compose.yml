@@ -1,0 +1,26 @@
+# backend/docker-compose.yml
+version: '3.8'
+
+services:
+  # 1. Official GCP Emulator for Firestore
+  firestore-emulator:
+    image: gcr.io/google.com/cloudsdktool/google-cloud-cli:emulators
+    command: gcloud beta emulators firestore start --host-port=0.0.0.0:8081
+    ports:
+      - "8081:8081"
+    environment:
+      - FIRESTORE_PROJECT_ID=local-test-project
+
+  # 2. Your FastAPI Backend
+  backend:
+    build: .
+    ports:
+      - "8080:8080"
+    depends_on:
+      - firestore-emulator
+    environment:
+      # This tells the Python GCP SDK to use the emulator instead of the real cloud!
+      - FIRESTORE_EMULATOR_HOST=firestore-emulator:8081
+      - GOOGLE_CLOUD_PROJECT=local-test-project
+      # Custom flag to tell our app to mock the ML API
+      - USE_LOCAL_MOCK_NLP=true
